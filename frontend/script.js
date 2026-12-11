@@ -1,7 +1,6 @@
 
-const API_URL = "http://localhost:5000/api/students";
-const AUTH_URL = "http://localhost:5000/api/auth";
-
+const API_URL = "https://task-5-authenticated-student-app.onrender.com/api/students";
+const AUTH_URL = "https://task-5-authenticated-student-app.onrender.com/api/auth";
 // Authentication elements
 const authSection = document.getElementById("authSection");
 const dashboardSection = document.getElementById("dashboardSection");
