@@ -1,137 +1,194 @@
-# Student Management CRUD Application
+# Authenticated Student Management System
 
-A full-stack Student Management System built using HTML, CSS, JavaScript, Node.js, Express.js, and MongoDB.
-
-## Project Overview
-
-This application allows users to manage student records through a web interface. It supports creating, viewing, updating, and deleting student information with MongoDB as the database.
-
-## Technologies Used
-
-**Frontend**
-- HTML5
-- CSS3
-- JavaScript
-
-**Backend**
-- Node.js
-- Express.js
-- Mongoose
-
-**Database**
-- MongoDB Atlas
+A full-stack Student Management Application with secure user authentication and user-specific CRUD operations. Users can register, log in, and manage their student records securely.
 
 ## Features
 
+### Authentication
+- User registration and login.
+- Password hashing using bcrypt.
+- JWT-based authentication.
+- Protected API routes.
+- Secure logout functionality.
+
+### Student Management
 - Add new student records.
-- View all registered students.
-- Edit existing student details.
+- View student records.
+- Update existing student details.
 - Delete student records.
-- Validate student information.
-- Store records permanently in MongoDB.
-- Responsive user interface.
-- REST API integration.
+- User-specific data isolation.
 
-## Student Data Schema
+### Security
+- Passwords are stored as bcrypt hashes.
+- JWT verification middleware protects student routes.
+- Each user can access only their own student records.
+- Environment variables are used for sensitive configuration.
 
-| Field | Description |
+## Technology Stack
+
+| Component | Technology |
 |---|---|
-| name | Student name (minimum 3 characters) |
-| email | Valid and unique email address |
-| course | Student course |
-| createdAt | Record creation date |
+| Frontend | HTML, CSS, JavaScript |
+| Backend | Node.js, Express.js |
+| Database | MongoDB Atlas |
+| ODM | Mongoose |
+| Authentication | JSON Web Token (JWT) |
+| Password Security | bcryptjs |
+| API Testing | Postman |
+| Version Control | Git and GitHub |
 
 ## Project Structure
 
 ```text
-Task-4-CRUD-Database-App/
+Task-5-Authenticated-Student-App/
+│
 ├── backend/
+│   ├── middleware/
+│   │   └── authMiddleware.js
 │   ├── models/
-│   │   └── Student.js
+│   │   ├── Student.js
+│   │   └── User.js
 │   ├── routes/
+│   │   ├── authRoutes.js
 │   │   └── studentRoutes.js
 │   ├── .env
-│   ├── .gitignore
 │   ├── package.json
-│   ├── package-lock.json
 │   └── server.js
+│
 ├── frontend/
 │   ├── index.html
 │   ├── style.css
 │   └── script.js
+│
 ├── .gitignore
 └── README.md
 ```
 
 ## Installation and Setup
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/KasiRayapudi/Task-4-CRUD-Database-App.git
+git clone https://github.com/KasiRayapudi/Task-5-Authenticated-Student-App.git
 ```
 
-### 2. Navigate to the backend folder
+### 2. Navigate to the Project
 
 ```bash
-cd Task-4-CRUD-Database-App/backend
+cd Task-5-Authenticated-Student-App
 ```
 
-### 3. Install dependencies
+### 3. Install Backend Dependencies
 
 ```bash
+cd backend
 npm install
 ```
 
-### 4. Configure environment variables
+### 4. Configure Environment Variables
 
-Create a `.env` file inside the backend folder:
+Create a `.env` file inside the backend folder.
+
+Add the following configuration:
 
 ```env
 PORT=5000
 MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_secure_jwt_secret
 ```
 
-Replace the placeholder with your own MongoDB connection string. Never upload your actual `.env` file or database credentials to GitHub.
+Replace the placeholder values with your own configuration. Never upload your actual `.env` file to GitHub.
 
-### 5. Start the backend server
+### 5. Start the Backend Server
 
 ```bash
-npm start
+node server.js
 ```
 
-The server runs at:
+The backend server will run at:
 
 `http://localhost:5000`
 
-### 6. Open the frontend
+### 6. Start the Frontend
 
-Open `frontend/index.html` in your browser, or use the VS Code Live Server extension.
+Open a new terminal and navigate to the frontend folder:
+
+```bash
+cd frontend
+npx serve .
+```
+
+Open the local URL displayed in your terminal.
 
 ## API Endpoints
 
+### Authentication APIs
+
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/api/students` | Get all students |
-| GET | `/api/students/:id` | Get student by ID |
+| POST | `/api/auth/register` | Register a new user |
+| POST | `/api/auth/login` | Authenticate an existing user |
+
+### Student APIs
+
+All student endpoints require a valid JWT Bearer token.
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/students` | Get logged-in user's students |
+| GET | `/api/students/:id` | Get a specific student |
 | POST | `/api/students` | Add a student |
-| PUT | `/api/students/:id` | Update student |
-| DELETE | `/api/students/:id` | Delete student |
+| PUT | `/api/students/:id` | Update a student |
+| DELETE | `/api/students/:id` | Delete a student |
+
+## Authentication Workflow
+
+1. A new user registers with their details.
+2. The password is hashed using bcrypt.
+3. The user logs in with their credentials.
+4. The backend generates a JWT token.
+5. The frontend stores the authentication session.
+6. The token is sent with protected API requests.
+7. Middleware verifies the token before allowing access.
+8. Student records are retrieved and managed according to the authenticated user's ID.
+
+## Data Isolation
+
+Each student record is associated with its respective user account.
+
+Users cannot view, update, or delete student records belonging to other users.
 
 ## Testing
 
-The application was tested for:
+The application was tested using Postman and the browser.
 
-- Adding student records.
-- Displaying records from MongoDB.
-- Updating student details.
-- Deleting student records.
-- Validating input fields.
-- Retaining records after browser refresh.
-- Retaining records after restarting the backend server.
+- User registration and login.
+- JWT authentication.
+- Unauthorized API access rejection.
+- Adding, viewing, updating, and deleting student records.
+- Logout and login functionality.
+- Data persistence after logging in again.
+- User-specific student record isolation.
 
-## Developer
+## Future Enhancements
+
+- Deploy the application to cloud hosting.
+- Add role-based access control.
+- Improve input validation.
+- Add pagination and search functionality.
+
+## Author
 
 **Rayapudi Kasi**
 
-GitHub: [KasiRayapudi]
+B.Tech – Computer Science and Engineering (AI & ML)
+
+GitHub: https://github.com/KasiRayapudi
+
+LinkedIn: https://www.linkedin.com/in/rayapudi-kasi-571444306/
+
+---
+
+**Project:** Task 5 – Authenticated Student Management System
+
+**Internship:** Full Stack Development
